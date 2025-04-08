@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepSeek AI Pick Generator | Gary A.I</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --secondary: #8b5cf6;
+      --dark: #111827;
+      --dark-lighter: #1f2937;
+      --dark-lightest: #374151;
+      --light: #f9fafb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    p.subtitle {
+      font-size: 1.2rem;
+      color: #d1d5db;
+      margin-bottom: 2rem;
+    }
+    
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    @media (min-width: 768px) {
+      .controls {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .control-group {
+      background-color: var(--dark-lighter);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+    }
+    
+    .control-group h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #e5e7eb;
+    }
+    
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+    
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    button.option {
+      background-color: var(--dark-lightest);
+      color: #d1d5db;
+    }
+    
+    button.option:hover {
+      background-color: #4b5563;
+    }
+    
+    button.option.selected {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    button.generate {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      font-size: 1.2rem;
+      padding: 0.75rem 1.5rem;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      display: block;
+    }
+    
+    button.generate:hover {
+      opacity: 0.9;
+    }
+    
+    button.generate:disabled {
+      background: #4b5563;
+      cursor: not-allowed;
+    }
+    
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .spinner {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .pick-result {
+      background-color: var(--dark-lighter);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      margin-top: 2rem;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .pick-header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .pick-header h2 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .pick-header svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-right: 0.5rem;
+    }
+    
+    .pick-body {
+      padding: 1.5rem;
+    }
+    
+    .pick-matchup {
+      margin-bottom: 1.5rem;
+    }
+    
+    .pick-matchup h3 {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+    
+    .pick-matchup p {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    
+    .pick-details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .pick-details {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .pick-selection h3 {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+    
+    .pick-selection p.pick {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--success);
+      margin-bottom: 0.5rem;
+    }
+    
+    .pick-selection p.odds {
+      font-size: 1.2rem;
+    }
+    
+    .pick-confidence h3 {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+    
+    .confidence-bar {
+      height: 1rem;
+      background-color: var(--dark-lightest);
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+    
+    .confidence-fill {
+      height: 100%;
+      background: linear-gradient(to right, #fbbf24, #34d399);
+      border-radius: 0.5rem;
+    }
+    
+    .confidence-value {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    
+    .pick-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .metric {
+      font-size: 1rem;
+    }
+    
+    .metric span {
+      font-weight: bold;
+    }
+    
+    .pick-analysis h3 {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+    
+    .pick-analysis p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+    
+    .pick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .stat-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 0.375rem;
+      padding: 1rem;
+    }
+    
+    .stat-card h4 {
+      font-size: 1rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-card p {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    
+    .trend-up {
+      color: var(--success);
+      display: flex;
+      align-items: center;
+    }
+    
+    .trend-down {
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+    }
+    
+    .risk-low {
+      color: var(--success);
+    }
+    
+    .risk-medium {
+      color: var(--warning);
+    }
+    
+    .risk-high, .risk-degen {
+      color: var(--danger);
+    }
+    
+    .mock-notice {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background-color: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 0.375rem;
+      color: #fcd34d;
+    }
+    
+    .mock-notice p {
+      font-size: 0.9rem;
+    }
+    
+    .error-message {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 0.375rem;
+      color: #fca5a5;
+    }
+    
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: fall 3s linear forwards;
+    }
+    
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DeepSeek AI Pick Generator</h1>
+      <p class="subtitle">Generate AI-powered betting picks using advanced DeepSeek technology</p>
+    </header>
+    
+    <div class="controls">
+      <div class="control-group">
+        <h3>Select Sport</h3>
+        <div class="button-grid" id="sport-buttons">
+          <button class="option selected" data-value="NBA">NBA</button>
+          <button class="option" data-value="NFL">NFL</button>
+          <button class="option" data-value="MLB">MLB</button>
+          <button class="option" data-value="NHL">NHL</button>
+          <button class="option" data-value="UFC">UFC</button>
+          <button class="option" data-value="Soccer">Soccer</button>
+          <button class="option" data-value="CBB">CBB</button>
+          <button class="option" data-value="Golf">Golf</button>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <h3>Bet Type</h3>
+        <div class="button-grid" id="bet-type-buttons">
+          <button class="option selected" data-value="Spread">Spread</button>
+          <button class="option" data-value="Moneyline">Moneyline</button>
+          <button class="option" data-value="Over/Under">Over/Under</button>
+          <button class="option" data-value="Player Prop">Player Prop</button>
+          <button class="option" data-value="Game Prop">Game Prop</button>
+          <button class="option" data-value="Parlay">Parlay</button>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <h3>Risk Level</h3>
+        <div class="button-grid" id="risk-level-buttons">
+          <button class="option" data-value="Low">Low</button>
+          <button class="option selected" data-value="Medium">Medium</button>
+          <button class="option" data-value="High">High</button>
+          <button class="option" data-value="Degen">Degen</button>
+        </div>
+      </div>
+    </div>
+    
+    <button id="generate-button" class="generate">Generate AI Pick</button>
+    
+    <div id="error-container"></div>
+    
+    <div id="pick-container"></div>
+    
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+  
+  <script>
+    // DOM Elements
+    const sportButtons = document.querySelectorAll('#sport-buttons .option');
+    const betTypeButtons = document.querySelectorAll('#bet-type-buttons .option');
+    const riskLevelButtons = document.querySelectorAll('#risk-level-buttons .option');
+    const generateButton = document.getElementById('generate-button');
+    const pickContainer = document.getElementById('pick-container');
+    const errorContainer = document.getElementById('error-container');
+    
+    // State
+    let selectedSport = 'NBA';
+    let selectedBetType = 'Spread';
+    let selectedRiskLevel = 'Medium';
+    let isGenerating = false;
+    
+    // Event Listeners
+    sportButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        sportButtons.forEach(btn => btn.classList.remove('selected'));
+        button.classList.add('selected');
+        selectedSport = button.dataset.value;
+      });
+    });
+    
+    betTypeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        betTypeButtons.forEach(btn => btn.classList.remove('selected'));
+        button.classList.add('selected');
+        selectedBetType = button.dataset.value;
+      });
+    });
+    
+    riskLevelButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        riskLevelButtons.forEach(btn => btn.classList.remove('selected'));
+        button.classList.add('selected');
+        selectedRiskLevel = button.dataset.value;
+      });
+    });
+    
+    generateButton.addEventListener('click', generatePick);
+    
+    // Functions
+    async function generatePick() {
+      if (isGenerating) return;
+      
+      isGenerating = true;
+      errorContainer.innerHTML = '';
+      pickContainer.innerHTML = '';
+      updateGenerateButton();
+      
+      try {
+        const response = await fetch('/api/generate-pick', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            sport: selectedSport,
+            betType: selectedBetType,
+            riskLevel: selectedRiskLevel
+          })
+        });
+        
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || 'Failed to generate pick');
+        }
+        
+        const pickData = await response.json();
+        displayPick(pickData);
+        showConfetti();
+      } catch (error) {
+        displayError(error.message || 'An error occurred while generating the pick');
+      } finally {
+        isGenerating = false;
+        updateGenerateButton();
+      }
+    }
+    
+    function updateGenerateButton() {
+      if (isGenerating) {
+        generateButton.disabled = true;
+        generateButton.innerHTML = `
+          <span class="loading">
+            <span class="spinner"></span>
+            Generating Pick...
+          </span>
+        `;
+      } else {
+        generateButton.disabled = false;
+        generateButton.textContent = 'Generate AI Pick';
+      }
+    }
+    
+    function displayPick(pickData) {
+      const confidencePercent = (pickData.confidence / 10) * 100;
+      const trendIcon = pickData.recentTrend === 'up' 
+        ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd" /></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M12 13a1 1 0 100 2h5a1 1 0 001-1v-5a1 1 0 10-2 0v2.586l-4.293-4.293a1 1 0 00-1.414 0L8 9.586l-4.293-4.293a1 1 0 00-1.414 1.414l5 5a1 1 0 001.414 0L11 9.414 14.586 13H12z" clip-rule="evenodd" /></svg>';
+      
+      const riskClass = 
+        selectedRiskLevel === 'Low' ? 'risk-low' : 
+        selectedRiskLevel === 'Medium' ? 'risk-medium' : 
+        selectedRiskLevel === 'High' ? 'risk-high' : 'risk-degen';
+      
+      const pickHtml = `
+        <div class="pick-result">
+          <div class="pick-header">
+            <h2>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              DeepSeek AI Pick
+            </h2>
+          </div>
+          
+          <div class="pick-body">
+            <div class="pick-matchup">
+              <h3>Matchup</h3>
+              <p>${pickData.matchup}</p>
+            </div>
+            
+            <div class="pick-details">
+              <div class="pick-selection">
+                <h3>Pick</h3>
+                <p class="pick">${pickData.pick}</p>
+                <p class="odds">Odds: ${formatOdds(pickData.odds)}</p>
+              </div>
+              
+              <div class="pick-confidence">
+                <h3>Confidence</h3>
+                <div class="confidence-bar">
+                  <div class="confidence-fill" style="width: ${confidencePercent}%"></div>
+                </div>
+                <div class="confidence-value">
+                  <span>${pickData.confidence.toFixed(1)}/10</span>
+                </div>
+                
+                <div class="pick-metrics">
+                  <div class="metric">Unit Size: <span>${pickData.unitSize.toFixed(1)}</span></div>
+                  <div class="metric">Expected Value: <span>+${pickData.expectedValue.toFixed(1)}</span></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pick-analysis">
+              <h3>Analysis</h3>
+              <p>${pickData.analysis}</p>
+            </div>
+            
+            <div class="pick-stats">
+              <div class="stat-card">
+                <h4>Recent Trend</h4>
+                <p class="${pickData.recentTrend === 'up' ? 'trend-up' : 'trend-down'}">
+                  ${trendIcon}
+                  ${pickData.recentTrend === 'up' ? 'Upward' : 'Downward'} (${pickData.trendStrength}/5)
+                </p>
+              </div>
+              
+              <div class="stat-card">
+                <h4>Public Betting</h4>
+                <p>${pickData.publicPercentage}%</p>
+              </div>
+              
+              <div class="stat-card">
+                <h4>Risk Level</h4>
+                <p class="${riskClass}">${selectedRiskLevel}</p>
+              </div>
+            </div>
+            
+            ${pickData._source === 'mock' ? `
+              <div class="mock-notice">
+                <p><strong>Note:</strong> This pick was generated using fallback data because the DeepSeek API was unavailable.</p>
+                <p>Error: ${pickData._error}</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+      
+      pickContainer.innerHTML = pickHtml;
+    }
+    
+    function displayError(message) {
+      errorContainer.innerHTML = `
+        <div class="error-message">
+          <p>${message}</p>
+        </div>
+      `;
+    }
+    
+    function formatOdds(odds) {
+      if (!odds) return '';
+      
+      // If odds is already a string with + or -, return as is
+      if (typeof odds === 'string' && (odds.startsWith('+') || odds.startsWith('-'))) {
+        return odds;
+      }
+      
+      // Convert to number and format
+      const oddsNum = parseFloat(odds);
+      return oddsNum >= 0 ? `+${oddsNum}` : `${oddsNum}`;
+    }
+    
+    function showConfetti() {
+      const confettiContainer = document.createElement('div');
+      confettiContainer.style.position = 'fixed';
+      confettiContainer.style.top = '0';
+      confettiContainer.style.left = '0';
+      confettiContainer.style.width = '100%';
+      confettiContainer.style.height = '100%';
+      confettiContainer.style.pointerEvents = 'none';
+      confettiContainer.style.zIndex = '100';
+      confettiContainer.style.overflow = 'hidden';
+      document.body.appendChild(confettiContainer);
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.animationDelay = `${Math.random() * 3}s`;
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confettiContainer.appendChild(confetti);
+      }
+      
+      setTimeout(() => {
+        confettiContainer.remove();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
