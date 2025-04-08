@@ -1,0 +1,130 @@
+{
+  "polyfillFiles": [
+    "static/chunks/polyfills-c67a75d1b6f99dc8.js"
+  ],
+  "devFiles": [],
+  "ampDevFiles": [],
+  "lowPriorityFiles": [
+    "static/TYE6lvmZ89QFonMjVzLai/_buildManifest.js",
+    "static/TYE6lvmZ89QFonMjVzLai/_ssgManifest.js"
+  ],
+  "rootMainFiles": [],
+  "pages": {
+    "/": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/115-a1ae7872ac97ebfd.js",
+      "static/chunks/pages/index-fe5ad0a99ec64db9.js"
+    ],
+    "/_app": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/css/76c48636e25f7872.css",
+      "static/chunks/pages/_app-2b9689a36a3860b7.js"
+    ],
+    "/_error": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/_error-a4ba2246ff8fb532.js"
+    ],
+    "/betting-board": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/betting-board-0451b82752617680.js"
+    ],
+    "/chat-with-gary": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/chat-with-gary-8285fc55e231291a.js"
+    ],
+    "/garys-billfold": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/630-2e10800fb9cbf721.js",
+      "static/chunks/pages/garys-billfold-cd76e467e37056fc.js"
+    ],
+    "/garys-billfold-connected": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/57-e1e4ba1fb6bd9726.js",
+      "static/chunks/630-2e10800fb9cbf721.js",
+      "static/chunks/pages/garys-billfold-connected-9100366351758ea8.js"
+    ],
+    "/garys-picks": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/783-c109062f5d476722.js",
+      "static/chunks/115-a1ae7872ac97ebfd.js",
+      "static/chunks/pages/garys-picks-53237be541cf1c4c.js"
+    ],
+    "/garys-picks-connected": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/783-c109062f5d476722.js",
+      "static/chunks/57-e1e4ba1fb6bd9726.js",
+      "static/chunks/pages/garys-picks-connected-2c5d7e99d32fc83b.js"
+    ],
+    "/leaderboard": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/725-1a4e8042da5a7478.js",
+      "static/chunks/pages/leaderboard-84fd2cc41819902c.js"
+    ],
+    "/leaderboard-connected": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/57-e1e4ba1fb6bd9726.js",
+      "static/chunks/725-1a4e8042da5a7478.js",
+      "static/chunks/pages/leaderboard-connected-aa47884707861470.js"
+    ],
+    "/learn-more": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/learn-more-bcfdd863da1f3650.js"
+    ],
+    "/login": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/login-e963fef0805481f1.js"
+    ],
+    "/pick-generator": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/pick-generator-c4cef5e28b643887.js"
+    ],
+    "/pricing": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/pricing-6a7c5867bdde1103.js"
+    ],
+    "/sign-in": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/pages/sign-in-2737853e289f3220.js"
+    ],
+    "/wallet": [
+      "static/chunks/webpack-9b312e20a4e32339.js",
+      "static/chunks/framework-5f4595e5518b5600.js",
+      "static/chunks/main-2a21a6fdfb46aa01.js",
+      "static/chunks/115-a1ae7872ac97ebfd.js",
+      "static/chunks/pages/wallet-d3843ac49108ff52.js"
+    ]
+  },
+  "ampFirstPages": []
+}

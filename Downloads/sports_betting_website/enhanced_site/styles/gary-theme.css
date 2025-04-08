@@ -1,0 +1,119 @@
+/* Gary's Theme CSS */
+:root {
+  --gary-gold: #D4AF37;
+  --gary-gold-light: #F0E68C;
+  --gary-gold-dark: #B8860B;
+  --gary-red: #C41E3A;
+  --gary-red-light: #FF6B6B;
+  --gary-red-dark: #8B0000;
+  --gary-bg-dark: #121212;
+  --gary-bg-card: #1E1E1E;
+}
+
+/* Gary Card Styling */
+.gary-card {
+  background-color: var(--gary-bg-card);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.1);
+}
+
+.gary-card-header {
+  background: linear-gradient(to right, rgba(30, 30, 30, 0.9), rgba(40, 40, 40, 0.9));
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Gary Typography */
+.font-gary-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-gary-quote {
+  font-family: 'Permanent Marker', cursive;
+}
+
+/* Gary Colors */
+.text-gary-gold {
+  color: var(--gary-gold);
+}
+
+.text-gary-red {
+  color: var(--gary-red);
+}
+
+.bg-gary-gold {
+  background-color: var(--gary-gold);
+}
+
+.bg-gary-red {
+  background-color: var(--gary-red);
+}
+
+/* Gary Buttons */
+.gary-button {
+  background-color: rgba(212, 175, 55, 0.2);
+  color: var(--gary-gold);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.gary-button:hover {
+  background-color: rgba(212, 175, 55, 0.3);
+  border-color: var(--gary-gold);
+}
+
+.gary-button-small {
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--gary-gold);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.gary-button-small:hover {
+  background-color: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.gary-button-small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Gary Select */
+.gary-select {
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--gary-gold);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+/* Gary Cigar Divider */
+.gary-cigar-divider {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(212, 175, 55, 0.1) 10%,
+    rgba(212, 175, 55, 0.3) 20%,
+    rgba(212, 175, 55, 0.5) 30%,
+    rgba(196, 30, 58, 0.7) 40%,
+    rgba(196, 30, 58, 0.9) 50%,
+    rgba(196, 30, 58, 0.7) 60%,
+    rgba(212, 175, 55, 0.5) 70%,
+    rgba(212, 175, 55, 0.3) 80%,
+    rgba(212, 175, 55, 0.1) 90%,
+    transparent
+  );
+  margin: 1rem 0;
+  border-radius: 2px;
+}
